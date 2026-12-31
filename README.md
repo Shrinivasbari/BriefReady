@@ -15,7 +15,6 @@ The goal is to help development teams understand what a client actually needs be
 | Backend API | https://briefready-api-9ppe.onrender.com |
 | API Documentation (Swagger) | https://briefready-api-9ppe.onrender.com/docs |
 | Backend Health Check | https://briefready-api-9ppe.onrender.com/health |
-| BuildX Submission Form | https://forms.gle/NdJy2MovRvF1x1t78 |
 
 ## Problem Statement
 
