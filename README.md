@@ -1,552 +1,479 @@
-\# BriefReady
+# ✨ BriefReady
 
+### Clarity Before Development.
 
+**An AI-powered project briefing platform that transforms vague, incomplete client requests into clear, structured and actionable project briefs.**
 
-\### Turn vague project requests into clear, actionable project briefs.
+**Project:** BriefReady  
+**Event:** BuildX Hackathon  
+**Status:** MVP Development  
+**Repository:** [GitHub – BriefReady](https://github.com/Shrinivasbari/BriefReady)
 
+---
 
+## 📌 1. Overview
 
-BriefReady is an AI-powered project briefing assistant that transforms unstructured client requests into organized project requirements. It helps teams distinguish confirmed requirements from unclear statements, identify missing information, and prepare useful clarification questions before development begins.
+BriefReady is an AI-powered project briefing platform designed to help developers, project managers and agencies understand client requirements before starting development.
 
+Clients often describe their project ideas vaguely or leave important details unanswered. This can lead to misunderstandings, scope changes, delays and unnecessary development costs.
 
+BriefReady addresses this problem by analysing client requests and organising the information into a structured project brief.
 
-\## Problem
+The platform identifies what is confirmed, what is unclear, what information is missing and what questions should be asked before development begins.
 
+## 🎯 2. Problem Statement
 
+**One Line PS:**
 
-Clients often describe software projects using incomplete, vague, or contradictory requirements. Development teams can misunderstand expectations, overlook important details, and waste time clarifying project scope.
+Build a system that turns vague project requests into clear briefs, highlighting confirmed requirements, missing details, and client questions.
 
+Traditional project discussions often contain incomplete descriptions, ambiguous expectations and conflicting requirements.
 
+Without proper clarification, development teams may make incorrect assumptions, resulting in wasted time and project rework.
 
-\## Solution
+BriefReady aims to solve this communication gap through AI-powered requirement analysis.
 
+## 💡 3. Proposed Solution
 
+BriefReady accepts a client's project description as natural language and uses an AI model to analyse the request.
 
-BriefReady analyzes a client's project request and generates:
+It produces an organised briefing workspace containing:
 
+| Section | Description |
+|---|---|
+| Project Summary | Overview of the requested project. |
+| Confirmed Requirements | Requirements explicitly mentioned by the client. |
+| Unclear Requirements | Ambiguous, vague or contradictory information. |
+| Missing Information | Important details that have not been provided. |
+| Client Questions | Questions that help clarify expectations. |
+| Suggested Deliverables | Potential project outputs identified from the request. |
 
+**Important:** Suggested deliverables are recommendations, not automatically approved client commitments.
 
-\- \*\*Project Summary\*\* — A concise overview of the requested project.
+## ⚙️ 4. Key Features
 
-\- \*\*Confirmed Requirements\*\* — Requirements explicitly stated by the client.
+### AI-Powered Requirement Analysis
+- Analyses natural-language project descriptions.
+- Identifies explicitly stated requirements.
+- Highlights ambiguous and contradictory information.
+- Detects missing project details.
+- Generates relevant clarification questions.
+- Produces structured analysis using the Adaption AI API.
 
-\- \*\*Unclear Requirements\*\* — Ambiguous, incomplete, or contradictory statements.
+### Interactive Brief Workspace
+- Edit the generated project summary.
+- Add, modify and remove analysis items.
+- Review the complete project brief.
+- Organise suggested deliverables.
+- Track deliverable completion.
 
-\- \*\*Missing Information\*\* — Important project details that have not been provided.
+### Productivity and Export
+- Copy the generated project brief.
+- Export the brief in TXT format.
+- Export the brief in Markdown format.
+- Export structured analysis in JSON format.
+- Export the deliverables checklist.
 
-\- \*\*Client Questions\*\* — Targeted questions to resolve uncertainties.
+### Workspace Management
+- Save workspace progress locally using browser storage.
+- Restore the previous workspace after refreshing.
+- Start a new project.
+- Reset the current workspace.
 
-\- \*\*Suggested Deliverables\*\* — A checklist of potential project deliverables.
+### Input Validation and Reliability
+- Validate client request length.
+- Handle invalid and incomplete inputs.
+- Display API errors.
+- Handle repeated analysis attempts.
+- Separate confirmed information from unclear requirements.
 
+## 🔄 5. Application Workflow
 
+1. The user opens the BriefReady application.
+2. The user enters a natural-language project description.
+3. The frontend validates the input.
+4. The request is sent to the FastAPI backend.
+5. The backend sends the project description to the configured Adaption AI model.
+6. The AI analyses the request using structured instructions.
+7. The backend validates and processes the AI response.
+8. The frontend displays the structured project brief.
+9. The user can edit the results, manage deliverables and export the brief.
 
-Users can edit the generated brief, manage checklist items, track completion, and export their results.
+## 🏗️ 6. Technical Architecture
 
+BriefReady follows a frontend-backend architecture with an external AI service.
 
-
-\## Features
-
-
-
-\- AI-powered project request analysis using Adaption.
-
-\- Structured requirement classification.
-
-\- Identification of vague and contradictory statements.
-
-\- Editable project summary and analysis sections.
-
-\- Add and remove requirements and questions.
-
-\- Interactive deliverables checklist.
-
-\- Automatic checklist completion tracking.
-
-\- Local workspace persistence.
-
-\- Export briefs in TXT, Markdown and JSON formats.
-
-\- Export deliverables checklist.
-
-\- Input validation and API error handling.
-
-\- Responsive web interface.
-
-
-
-\## Technology Stack
-
-
-
-\### Frontend
-
-\- React
-
-\- TypeScript
-
-\- Vite
-
-\- Lucide React
-
-\- CSS
-
-
-
-\### Backend
-
-\- Python
-
-\- FastAPI
-
-\- Pydantic
-
-\- Uvicorn
-
-\- Python-dotenv
-
-
-
-\### AI Integration
-
-\- Adaption API
-
-\- Configurable language model
-
-
-
-\## Architecture
-
-
+### Architecture Overview
 
 ```text
-
-&#x20;            USER
-
-&#x20;              |
-
-&#x20;              v
-
-&#x20;      REACT + TYPESCRIPT
-
-&#x20;       BriefReady UI
-
-&#x20;              |
-
-&#x20;              | HTTP POST
-
-&#x20;              v
-
-&#x20;         FASTAPI
-
-&#x20;       /api/analyze
-
-&#x20;              |
-
-&#x20;              v
-
-&#x20;      REQUEST VALIDATION
-
-&#x20;              |
-
-&#x20;              v
-
-&#x20;        ADAPTION API
-
-&#x20;              |
-
-&#x20;              v
-
-&#x20;      STRUCTURED AI OUTPUT
-
-&#x20;              |
-
-&#x20;              v
-
-&#x20;      JSON VALIDATION
-
-&#x20;              |
-
-&#x20;              v
-
-&#x20;      BRIEFREADY WORKSPACE
-
-&#x20;              |
-
-&#x20;      +-------+--------+
-
-&#x20;      |       |        |
-
-&#x20;      v       v        v
-
-&#x20;     EDIT   CHECKLIST EXPORT
-
+             USER
+               |
+               v
+       REACT + TYPESCRIPT
+        Frontend Interface
+               |
+               v
+          FASTAPI
+        Backend API
+               |
+               v
+       REQUEST VALIDATION
+               |
+               v
+        ADAPTION AI API
+               |
+               v
+        CONFIGURED LLM
+               |
+               v
+      STRUCTURED AI OUTPUT
+               |
+               v
+       BACKEND VALIDATION
+               |
+               v
+       FRONTEND WORKSPACE
+               |
+               v
+       EDIT / CHECK / EXPORT
 ```
 
+### Architecture Components
 
+**Frontend:** Provides the interface for entering project requests, reviewing AI analysis, editing results and managing deliverables.
 
-\## Project Structure
+**Backend:** Receives requests, validates input, communicates with the AI service and returns structured responses.
 
+**AI Service:** Analyses project descriptions and identifies confirmed requirements, unclear information, missing details, client questions and suggested deliverables.
 
+**Browser Storage:** Stores the user's workspace locally to support restoration after refreshing the application.
+
+## 🛠️ 7. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| TypeScript | Type-safe frontend code |
+| Vite | Frontend development and build tool |
+| CSS | Interface styling and responsive layout |
+| Lucide React | Interface icons |
+| Python | Backend programming |
+| FastAPI | Backend REST API |
+| Pydantic | Request and response validation |
+| Adaption AI API | AI-powered requirement analysis |
+| Qwen 3.5 397B | Configured AI model |
+| Python-dotenv | Environment variable management |
+| Pytest | Automated backend testing |
+| Git | Version control |
+| GitHub | Source code repository |
+
+## 📁 8. Project Structure
 
 ```text
-
 BriefReady/
-
-|
-
-|-- backend/
-
-|   |-- app/
-
-|   |   |-- main.py
-
-|   |-- tests/
-
-|   |   |-- test\_api.py
-
-|   |-- requirements.txt
-
-|   |-- .venv/
-
-|
-
-|-- frontend/
-
-|   |-- src/
-
-|   |-- public/
-
-|   |-- package.json
-
-|
-
-|-- docs/
-
-|
-
-|-- scripts/
-
-|
-
-|-- .env.example
-
-|-- .gitignore
-
-|-- README.md
-
+│
+├── backend/
+│   ├── app/
+│   │   └── main.py
+│   │
+│   ├── tests/
+│   │   └── test_api.py
+│   │
+│   ├── requirements.txt
+│   └── .venv/
+│
+├── frontend/
+│   ├── public/
+│   │
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   ├── style.css
+│   │   ├── workspace.css
+│   │   └── main.tsx
+│   │
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── docs/
+│
+├── scripts/
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
+## 🚀 9. Installation and Setup
 
+### Prerequisites
 
-\## Installation and Setup
+Install the following:
 
+- Python 3.12
+- Node.js and npm
+- Git
+- Adaption API credentials
 
+### Step 1: Clone the Repository
 
-\### 1. Clone the repository
-
-
-
-```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
+```cmd
+git clone https://github.com/Shrinivasbari/BriefReady.git
 cd BriefReady
-
 ```
 
+### Step 2: Backend Setup
 
+Create and activate a virtual environment:
 
-\### 2. Configure the backend
-
-
-
-Create and activate a Python virtual environment:
-
-
-
-```bash
-
-py -3.12 -m venv backend/.venv
-
-backend/.venv/Scripts/activate
-
+```cmd
+py -3.12 -m venv backend\.venv
+backend\.venv\Scripts\activate
 ```
 
+Install backend dependencies:
 
-
-Install dependencies:
-
-
-
-```bash
-
+```cmd
 cd backend
-
 pip install -r requirements.txt
-
 ```
 
+### Step 3: Configure Environment Variables
 
+Create a `.env` file in the project root.
 
-Create a `.env` file in the project root using `.env.example` as a template.
-
-
-
-Configure:
-
-
+Add your own API credentials locally:
 
 ```env
-
-ADAPTION\_API\_KEY=your\_api\_key
-
-ADAPTION\_MODEL=qwen3.5-397b
-
+ADAPTION_API_KEY=your_adaption_api_key
+ADAPTION_MODEL=qwen3.5-397b
 ```
 
+**Security:** Never commit your `.env` file or expose your API key publicly.
 
+### Step 4: Start the Backend
 
-Never commit your real `.env` file.
+From the `backend` directory:
 
-
-
-\### 3. Start the backend
-
-
-
-From the project root:
-
-
-
-```bash
-
-backend/.venv/Scripts/activate
-
-cd backend
-
-python -m uvicorn app.main:app --reload
-
+```cmd
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-
-
-Backend:
-
-
+Backend address:
 
 `http://127.0.0.1:8000`
 
-
-
 API documentation:
-
-
 
 `http://127.0.0.1:8000/docs`
 
-
-
-\### 4. Start the frontend
-
-
+### Step 5: Frontend Setup
 
 Open another terminal:
 
-
-
-```bash
-
+```cmd
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
 
-
-
-Frontend:
-
-
+Frontend address:
 
 `http://localhost:5173`
 
+### Step 6: Production Build
 
+```cmd
+npm run build
+```
 
-\## API
+The production build is generated in the frontend `dist` directory.
 
+## 🔌 10. API Documentation
 
+The backend provides REST API endpoints for application health checks and AI-powered requirement analysis.
 
-\### POST `/api/analyze`
+### Available Endpoints
 
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API information |
+| GET | `/health` | Health check |
+| POST | `/api/analyze` | Analyse a project request |
 
+### Analyse Request
 
-Analyzes a client project request.
+**Endpoint:**
 
+```http
+POST /api/analyze
+```
 
-
-Example request:
-
-
+**Request Body:**
 
 ```json
-
 {
-
-&#x20; "request\_text": "We need a website for our fitness studio with membership plans and class bookings."
-
+  "request_text": "Build a website for a fitness studio where customers can view membership plans and book fitness classes."
 }
-
 ```
 
+**Response Structure:**
 
+```json
+{
+  "project_summary": "A project summary...",
+  "confirmed_requirements": [
+    "Customers can view membership plans."
+  ],
+  "unclear_requirements": [
+    "The exact booking process is not specified."
+  ],
+  "missing_information": [
+    "Project budget",
+    "Launch deadline"
+  ],
+  "client_questions": [
+    "What payment gateway should be used?"
+  ],
+  "deliverables": [
+    "Customer-facing website",
+    "Membership management functionality"
+  ]
+}
+```
 
-The API returns a structured response containing:
+*The example illustrates the response structure. Actual content depends on the submitted request and AI analysis.*
 
+## 🧪 11. Testing and Validation
 
+BriefReady has undergone automated backend testing and manual functional testing.
 
-\- project\_summary
+### Automated Backend Tests
 
-\- confirmed\_requirements
+**Test framework:** Pytest
 
-\- unclear\_requirements
+Run the tests:
 
-\- missing\_information
-
-\- client\_questions
-
-\- deliverables
-
-
-
-\### GET `/health`
-
-
-
-Checks backend health.
-
-
-
-\## Testing
-
-
-
-Run backend tests:
-
-
-
-```bash
-
+```cmd
 cd backend
-
-python -m pytest tests/test\_api.py -v
-
+python -m pytest tests\test_api.py -v
 ```
 
+**Recorded test results: 6 passed.**
 
+| Test Case | Result |
+|---|---|
+| Health endpoint | Passed |
+| Root endpoint | Passed |
+| Short request rejection | Passed |
+| Long request rejection | Passed |
+| Empty request rejection | Passed |
+| Missing request field rejection | Passed |
 
-The initial automated test suite covers:
+### Manual Functional Testing
 
+The following workflows have been tested:
 
+- AI analysis of a sample project request.
+- Editing generated project summaries.
+- Adding and removing analysis items.
+- Editing deliverables.
+- Deliverable completion tracking.
+- TXT, Markdown and JSON exports.
+- Workspace persistence after refresh.
+- Starting a new project and resetting the workspace.
+- Invalid input validation.
+- Contradictory requirement identification.
+- Repeated analysis attempts.
 
-\- Health endpoint
+### Reliability Considerations
 
-\- Root endpoint
+- Input length validation.
+- Structured AI response validation.
+- API error handling.
+- Separation of confirmed and unclear requirements.
+- Local workspace persistence.
 
-\- Short input rejection
+## 🔐 12. Security Considerations
 
-\- Long input rejection
+BriefReady follows basic security practices for its MVP architecture.
 
-\- Empty input rejection
+- API credentials are stored in environment variables.
+- Sensitive environment files are excluded from Git.
+- Backend request validation is performed using Pydantic.
+- AI output is checked before being returned to the frontend.
+- The application avoids treating suggested deliverables as confirmed commitments.
 
-\- Missing request field rejection
+Further security improvements, including production-grade API protection, rate limiting and stronger data handling, are planned for future development.
 
+## 📈 13. Roadmap and Future Development
 
+### Current MVP
 
-Manual testing also covers AI analysis, contradictory requirements, repeated requests, editing, checklist tracking, exports and browser refresh persistence.
+- AI-powered project request analysis.
+- Structured requirement classification.
+- Missing information identification.
+- Client clarification questions.
+- Editable project workspace.
+- Deliverables checklist.
+- Export functionality.
+- Local workspace persistence.
 
+### Future Development
 
+- Downloadable PDF project briefs.
+- Multiple project workspace management.
+- Advanced requirement prioritisation.
+- Improved contradiction detection.
+- Customisable briefing templates.
+- Secure cloud-based workspace storage.
+- Team collaboration.
+- Integration with project management platforms.
+- Advanced AI evaluation and validation.
 
-\## Security and Reliability
+Future features will be developed based on user feedback and project requirements.
 
+## 👥 14. Team Members
 
+**Team Name: BriefReady**
 
-\- API credentials are stored in environment variables.
+| Name | Role |
+|---|---|
+| Shrinivas Bari | Team Leader |
+| Yogesh Dhebe | Team Member |
+| Aaditya Yadhav | Team Member |
+| Aditya Sumbe | Team Member |
 
-\- Input length is validated using Pydantic.
+*Team responsibilities are based on the proposed project roles and should reflect actual contributions.*
 
-\- AI output is parsed and checked before returning it.
+## 🔄 15. Development Progress Against the Original Proposal
 
-\- Suggested deliverables are not treated as client-approved commitments.
+BriefReady is being developed in alignment with its original Round 1 proposal.
 
-\- Unclear requirements are kept separate from confirmed requirements.
+The central concept remains unchanged: transforming vague project requests into structured briefs with confirmed requirements, unclear requirements, missing information and client questions.
 
+The MVP implementation focuses on completing the core workflow and making the results editable and useful.
 
+Additional implementation details and any deviations from the original proposal will be documented in the final hackathon submission.
 
-\## Current Scope
+## 📌 16. Project Information
 
+**Project Name:** BriefReady
 
+**Tagline:** Clarity Before Development.
 
-BriefReady focuses on converting a single client request into an editable structured project brief.
+**Hackathon:** BuildX Hackathon
 
+**Project Category:** AI-powered project briefing and requirement analysis
 
+**Primary Goal:** Improve clarity between clients and development teams before development begins.
 
-Authentication, payment processing, project management integrations and multi-user collaboration are outside the current MVP scope.
+**Source Code:** [GitHub Repository](https://github.com/Shrinivasbari/BriefReady)
 
+---
 
+### BriefReady
 
-\## Future Roadmap
-
-
-
-\- More advanced requirement classification.
-
-\- Improved contradiction detection.
-
-\- Downloadable professional PDF briefs.
-
-\- Project-specific templates.
-
-\- Better validation and evaluation of AI-generated results.
-
-\- Collaboration and team workspaces.
-
-\- Deployment monitoring and performance improvements.
-
-
-
-\## Team
-
-
-
-\*\*Team BriefReady\*\*
-
-
-
-\- Shrinivas Bari — Team Leader
-
-\- Yogesh Dhebe — Team Member
-
-\- Aaditya Yadhav — Team Member
-
-\- Aditya Sumbe — Team Member
-
-
-
-\## Project Status
-
-
-
-MVP development and initial testing completed. Deployment, final documentation and submission preparation are in progress.
-
-
-
-\---
-
-
-
-Built for the BuildX Hackathon.
-
-
-
+**Clarity Before Development.**
